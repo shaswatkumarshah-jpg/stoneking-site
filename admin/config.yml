@@ -59,6 +59,17 @@ collections:
               - { label: City / country, name: place, widget: string, required: false }
               - { label: Photo, name: image, widget: image }
 
+          - label: Leadership (Managing Director, Marketing Head)
+            name: leadership
+            widget: list
+            required: false
+            summary: "{{fields.name}} – {{fields.role}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Short bio (optional), name: bio, widget: text, required: false }
+              - { label: Photo (portrait, head and shoulders), name: photo, widget: image, required: false }
+
           - label: Team members
             name: team
             widget: list

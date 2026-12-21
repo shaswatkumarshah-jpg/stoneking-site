@@ -192,6 +192,21 @@ h3 { font-size: 1.55rem; }
 .flip-rule { width: 40px; height: 1px; background: var(--bronze-light); margin: 16px 0; }
 .flip-back p { margin: 0; color: rgba(255,255,255,.72); font-size: .92rem; }
 
+/* LEADERSHIP */
+.center-head { margin-left: auto; margin-right: auto; text-align: center; }
+.leaders-section { padding-bottom: 40px; }
+.leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; gap: 48px; }
+.leader { background: #fff; border: 1px solid var(--line); }
+.leader-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone) url('../images/stone-white-marble.jpg') center/cover; display: grid; place-items: center; }
+.leader-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+.leader:hover .leader-photo img { transform: scale(1.04); }
+.leader-photo span { font: 500 5.5rem var(--serif); color: var(--bronze); }
+.leader-text { padding: 26px 30px 32px; text-align: center; }
+.leader-role { font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); margin: 0 0 8px; }
+.leader-text h3 { font-size: 2rem; }
+.leader-text p:not(.leader-role) { color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 700px) { .leaders { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; gap: 28px; } }
+
 /* REVEAL */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }

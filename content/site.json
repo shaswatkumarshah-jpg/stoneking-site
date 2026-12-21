@@ -112,28 +112,36 @@
   ],
   "team": [
     {
+      "name": "Banwari Ji",
+      "role": "Procurement",
+      "bio": "Sources and selects stone at the quarries and factories, making sure every block and slab meets Stoneking's standard before it is cut.",
+      "photo": ""
+    },
+    {
+      "name": "Ashok Ji",
+      "role": "Accounts",
+      "bio": "Looks after invoicing, payments and export paperwork, so every order is documented correctly from quote to shipment.",
+      "photo": ""
+    },
+    {
+      "name": "Sajeev Ji",
+      "role": "Sales",
+      "bio": "Works with buyers on their requirements — stone, sizes, finishes and quantities — and stays with them until the order is delivered.",
+      "photo": ""
+    }
+  ],
+  "leadership": [
+    {
+      "name": "Managing Director",
+      "role": "Managing Director",
+      "bio": "For more than 30 years, he has lived and breathed natural stone — from the quarry face to the finished floor. He still believes every block carries a story millions of years in the making, and that every customer deserves stone chosen with the same care he would give his own home. That conviction, and the trust built over three decades, is the foundation Stoneking stands on.",
+      "photo": "assets/images/managing-director.jpg"
+    },
+    {
       "name": "Shaswat Shah",
-      "role": "Export & Business Development",
-      "bio": "",
-      "photo": ""
-    },
-    {
-      "name": "Team Member 2",
-      "role": "Designation",
-      "bio": "",
-      "photo": ""
-    },
-    {
-      "name": "Team Member 3",
-      "role": "Designation",
-      "bio": "",
-      "photo": ""
-    },
-    {
-      "name": "Team Member 4",
-      "role": "Designation",
-      "bio": "",
-      "photo": ""
+      "role": "Marketing Head",
+      "bio": "With over 10 years of experience in the natural stone industry, Shaswat leads Stoneking's marketing and international business — working closely with importers, distributors and architects to match the right Indian stone to every project and market.",
+      "photo": "assets/images/shaswat-shah.jpg"
     }
   ]
 }

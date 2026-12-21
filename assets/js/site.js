@@ -142,12 +142,30 @@
         reveal($$('.flip-card', grid));
     }
 
+    function renderLeaders(list) {
+        const box = $('#leaders'); if (!box) return;
+        list = list.filter(m => m && m.name);
+        if (!list.length) { $('#leadership').hidden = true; return; }
+        box.innerHTML = list.map(m => `
+            <article class="leader reveal">
+                <div class="leader-photo">${m.photo
+                    ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}, ${esc(m.role)}, Stoneking Exports" loading="lazy" />`
+                    : `<span>${esc(initials(m.name))}</span>`}</div>
+                <div class="leader-text">
+                    <p class="leader-role">${esc(m.role)}</p>
+                    <h3>${esc(m.name)}</h3>
+                    ${m.bio ? `<p>${esc(m.bio)}</p>` : ''}
+                </div>
+            </article>`).join('');
+        reveal($$('.leader', box));
+    }
+
     fetch('content/site.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : Promise.reject(r.status))
         .then(d => {
             bindCompany(d.company || {});
             if (page === 'home') { renderStones(d.stones || []); renderProjects(d.projects || []); }
-            if (page === 'team') renderTeam(d.team || []);
+            if (page === 'team') { renderLeaders(d.leadership || []); renderTeam(d.team || []); }
         })
         .catch(() => { const g = $('#stoneGrid'); if (g) g.innerHTML = '<p class="lead">The collection could not load. Please refresh the page.</p>'; });
 })();
