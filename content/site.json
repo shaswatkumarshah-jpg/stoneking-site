@@ -1,0 +1,139 @@
+{
+  "company": {
+    "name": "Stoneking Exports Pvt. Ltd.",
+    "tagline": "Indian natural stone, exported to your project.",
+    "intro": "Stoneking Exports supplies marble, granite, sandstone, limestone, quartzite and slate from India to importers, distributors, architects and builders worldwide — selected at source, cut to size and packed for export.",
+    "phone": "+91 99504 54439",
+    "whatsapp": "919950454439",
+    "email": "marble.majestyy@gmail.com",
+    "address": "B-101, Charmee Enclave, Vile Parle East, Mumbai, Maharashtra 400057, India",
+    "instagram": "https://instagram.com/stonekingexports",
+    "catalogue": ""
+  },
+  "stones": [
+    {
+      "name": "White Marble",
+      "type": "marble",
+      "colour": "White",
+      "finishes": "Polished, Honed",
+      "uses": "Flooring, wall cladding, vanity tops",
+      "origin": "India",
+      "image": "assets/images/stone-white-marble.jpg"
+    },
+    {
+      "name": "Green Marble",
+      "type": "marble",
+      "colour": "Green",
+      "finishes": "Polished, Honed",
+      "uses": "Feature walls, countertops, interiors",
+      "origin": "India",
+      "image": "assets/images/stone-green-marble.jpg"
+    },
+    {
+      "name": "Black Granite",
+      "type": "granite",
+      "colour": "Black",
+      "finishes": "Polished, Flamed, Leathered",
+      "uses": "Kitchen tops, flooring, exteriors",
+      "origin": "India",
+      "image": "assets/images/stone-black-granite.jpg"
+    },
+    {
+      "name": "Red Granite",
+      "type": "granite",
+      "colour": "Red",
+      "finishes": "Polished, Flamed",
+      "uses": "Paving, cladding, monuments",
+      "origin": "India",
+      "image": "assets/images/stone-red-granite.jpg"
+    },
+    {
+      "name": "Beige Sandstone",
+      "type": "sandstone",
+      "colour": "Beige",
+      "finishes": "Natural, Sawn, Sandblasted",
+      "uses": "Paving, landscaping, cladding",
+      "origin": "India",
+      "image": "assets/images/stone-beige-sandstone.jpg"
+    },
+    {
+      "name": "Grey Limestone",
+      "type": "limestone",
+      "colour": "Grey",
+      "finishes": "Natural, Honed, Brushed",
+      "uses": "Paving, flooring, outdoor areas",
+      "origin": "India",
+      "image": "assets/images/stone-grey-limestone.jpg"
+    },
+    {
+      "name": "Golden Quartzite",
+      "type": "quartzite",
+      "colour": "Gold",
+      "finishes": "Natural, Split face",
+      "uses": "Wall cladding, stacked stone panels",
+      "origin": "India",
+      "image": "assets/images/stone-golden-quartzite.jpg"
+    },
+    {
+      "name": "Multicolour Slate",
+      "type": "slate",
+      "colour": "Multicolour",
+      "finishes": "Natural, Calibrated",
+      "uses": "Roofing, wall panels, paving",
+      "origin": "India",
+      "image": "assets/images/stone-multicolour-slate.jpg"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Residential flooring",
+      "place": "Project location",
+      "stone": "White Marble",
+      "image": "assets/images/project-1.jpg"
+    },
+    {
+      "title": "Kitchen & countertops",
+      "place": "Project location",
+      "stone": "Black Granite",
+      "image": "assets/images/project-2.jpg"
+    },
+    {
+      "title": "Garden paving",
+      "place": "Project location",
+      "stone": "Beige Sandstone",
+      "image": "assets/images/project-3.jpg"
+    },
+    {
+      "title": "Exterior wall cladding",
+      "place": "Project location",
+      "stone": "Multicolour Slate",
+      "image": "assets/images/project-4.jpg"
+    }
+  ],
+  "team": [
+    {
+      "name": "Shaswat Shah",
+      "role": "Export & Business Development",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Team Member 2",
+      "role": "Designation",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Team Member 3",
+      "role": "Designation",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Team Member 4",
+      "role": "Designation",
+      "bio": "",
+      "photo": ""
+    }
+  ]
+}

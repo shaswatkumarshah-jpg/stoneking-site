@@ -1,0 +1,71 @@
+backend:
+  name: git-gateway
+  branch: main
+
+site_url: /
+logo_url: /assets/images/favicon.svg
+media_folder: assets/images
+public_folder: assets/images
+
+collections:
+  - name: website
+    label: Website content
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Company, stones, projects & team
+        file: content/site.json
+        format: json
+        fields:
+          - label: Company details
+            name: company
+            widget: object
+            fields:
+              - { label: Company name, name: name, widget: string }
+              - { label: Headline on the home page, name: tagline, widget: string }
+              - { label: Introduction, name: intro, widget: text }
+              - { label: Phone, name: phone, widget: string }
+              - { label: WhatsApp number (digits with country code, e.g. 919950454439), name: whatsapp, widget: string }
+              - { label: Email, name: email, widget: string }
+              - { label: Office address, name: address, widget: text }
+              - { label: Instagram link, name: instagram, widget: string, required: false }
+              - { label: Catalogue PDF (upload to show a Download button), name: catalogue, widget: file, required: false, media_folder: /assets/catalogue, public_folder: assets/catalogue }
+
+          - label: Stone collection
+            name: stones
+            widget: list
+            summary: "{{fields.name}} ({{fields.type}})"
+            fields:
+              - { label: Stone name, name: name, widget: string }
+              - label: Type
+                name: type
+                widget: select
+                options: [marble, granite, sandstone, limestone, quartzite, slate]
+              - { label: Photo, name: image, widget: image }
+              - { label: Colour, name: colour, widget: string, required: false }
+              - { label: Finishes (e.g. Polished, Honed), name: finishes, widget: string, required: false }
+              - { label: Best for (uses), name: uses, widget: string, required: false }
+              - { label: Origin, name: origin, widget: string, default: India, required: false }
+
+          - label: Projects
+            name: projects
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Project name, name: title, widget: string }
+              - { label: Stone used, name: stone, widget: string, required: false }
+              - { label: City / country, name: place, widget: string, required: false }
+              - { label: Photo, name: image, widget: image }
+
+          - label: Team members
+            name: team
+            widget: list
+            required: false
+            summary: "{{fields.name}} – {{fields.role}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: Short bio (shown on the back of the card), name: bio, widget: text, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }
