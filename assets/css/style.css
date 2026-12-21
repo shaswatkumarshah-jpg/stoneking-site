@@ -45,7 +45,7 @@ h3 { font-size: 1.55rem; }
 
 /* NAV */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 20px 36px; color: #fff; transition: background .35s, padding .35s, color .35s, box-shadow .35s; }
-.nav.scrolled { background: rgba(251,249,245,.96); color: var(--ink); padding: 12px 36px; box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(8px); }
+.nav.scrolled { background: rgba(251,249,245,.96); color: var(--ink); padding: 12px 36px; box-shadow: 0 1px 0 var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
 .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid currentColor; font: 600 1.05rem var(--serif); letter-spacing: .08em; }
 .brand-text { font: 600 1.35rem/1 var(--serif); letter-spacing: .04em; display: flex; flex-direction: column; }
