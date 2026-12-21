@@ -86,7 +86,7 @@
                         ${s.finishes ? `<div><dt>Finishes</dt><dd>${esc(s.finishes)}</dd></div>` : ''}
                         ${s.uses ? `<div><dt>Best for</dt><dd>${esc(s.uses)}</dd></div>` : ''}
                     </dl>
-                    <a href="#enquiry" class="link-arrow" data-stone="${esc(s.name)}">Ask for a price</a>
+                    <div class="stone-links"><a href="#enquiry" class="link-arrow" data-stone="${esc(s.name)}">Ask for a price</a><a href="studio.html?stone=${encodeURIComponent(s.name)}#visualizer" class="link-soft">See it in a space</a></div>
                 </div>
             </article>`).join('');
         reveal($$('.stone-card', grid));
