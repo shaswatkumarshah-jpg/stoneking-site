@@ -31,6 +31,7 @@ collections:
               - { label: Office address, name: address, widget: text }
               - { label: Instagram link, name: instagram, widget: string, required: false }
               - { label: Catalogue PDF (upload to show a Download button), name: catalogue, widget: file, required: false, media_folder: /assets/catalogue, public_folder: assets/catalogue }
+              - { label: Google reviews link (shows a 'See our Google reviews' button on Client Stories), name: googleReviews, widget: string, required: false }
 
           - label: Stone collection
             name: stones
@@ -80,3 +81,62 @@ collections:
               - { label: Role, name: role, widget: string, required: false }
               - { label: Short bio (shown on the back of the card), name: bio, widget: text, required: false }
               - { label: Photo, name: photo, widget: image, required: false }
+
+          - label: Client reviews (Client Stories page)
+            name: reviews
+            widget: list
+            required: false
+            summary: "{{fields.name}}, {{fields.firm}} ({{fields.country}})"
+            fields:
+              - { label: "Client has given written permission to show this (keep their email or WhatsApp)", name: permission, widget: boolean, default: false, hint: "A review only appears on the website when this is switched on." }
+              - { label: Show on the home page, name: featured, widget: boolean, default: false, required: false }
+              - { label: Client name (as they approved it), name: name, widget: string }
+              - { label: Role, name: role, widget: string, required: false, hint: "e.g. Principal Architect, Director, Owner" }
+              - { label: Firm, name: firm, widget: string, required: false }
+              - { label: City, name: city, widget: string, required: false }
+              - { label: Country, name: country, widget: string, required: false }
+              - label: Market (for the filter buttons)
+                name: market
+                widget: select
+                default: Other
+                options: [India, "UK & Europe", USA, Australia, Middle East, Other]
+              - { label: "Their words (30 to 60 words; fix spelling only, never change the meaning)", name: quote, widget: text }
+              - { label: Stone supplied, name: stone, widget: string, required: false }
+              - { label: Finish, name: finish, widget: string, required: false }
+              - { label: Project type, name: project, widget: string, required: false, hint: "e.g. Villa paving, Hotel lobby, Facade cladding" }
+              - { label: Project year, name: year, widget: string, required: false }
+              - { label: Project photo (only with permission), name: photo, widget: image, required: false }
+              - { label: Client photo (optional), name: headshot, widget: image, required: false }
+              - { label: "Star rating (only if the client gave one)", name: rating, widget: number, value_type: int, min: 1, max: 5, required: false }
+              - label: Where the review came from
+                name: source
+                widget: select
+                required: false
+                options: ["Shared by email", "Shared on WhatsApp", "Google review", "IndiaMART review", "Feedback form"]
+              - { label: Date received, name: date, widget: datetime, date_format: "DD MMM YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+
+          - label: Project stories (Client Stories page)
+            name: stories
+            widget: list
+            required: false
+            summary: "{{fields.title}} ({{fields.country}})"
+            fields:
+              - { label: "Client has approved this story and the photos", name: permission, widget: boolean, default: false, hint: "A story only appears on the website when this is switched on." }
+              - { label: Project name, name: title, widget: string }
+              - { label: City, name: city, widget: string, required: false }
+              - { label: Country, name: country, widget: string, required: false }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Client (architect or developer, only with permission), name: client, widget: string, required: false }
+              - { label: Stones used, name: stones, widget: string, required: false }
+              - { label: Finish, name: finish, widget: string, required: false }
+              - { label: Quantity (sq m or containers), name: quantity, widget: string, required: false }
+              - { label: The brief, name: brief, widget: text, required: false }
+              - { label: What Stoneking did, name: work, widget: text, required: false }
+              - { label: The result, name: result, widget: text, required: false }
+              - { label: Client quote (their own words), name: quote, widget: text, required: false }
+              - { label: Quote by (name, role, firm), name: quoteBy, widget: string, required: false }
+              - label: Photos (first one is the main photo)
+                name: photos
+                widget: list
+                required: false
+                field: { label: Photo, name: image, widget: image }

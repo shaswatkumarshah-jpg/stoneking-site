@@ -8,7 +8,8 @@
     "email": "srikotastone@gmail.com",
     "address": "B-101, Charmee Enclave, Vile Parle East, Mumbai, Maharashtra 400057, India",
     "instagram": "https://instagram.com/stonekingexports",
-    "catalogue": ""
+    "catalogue": "",
+    "googleReviews": ""
   },
   "stones": [
     {
@@ -143,5 +144,7 @@
       "bio": "With over 10 years of experience in the natural stone industry, Shaswat leads Stoneking's marketing and international business — working closely with importers, distributors and architects to match the right Indian stone to every project and market.",
       "photo": "assets/images/shaswat-shah.jpg"
     }
-  ]
+  ],
+  "reviews": [],
+  "stories": []
 }

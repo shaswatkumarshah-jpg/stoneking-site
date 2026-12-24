@@ -41,17 +41,19 @@
         if (t && $('#stoneSelect')) chooseStone(t.dataset.stone);
     });
 
-    const form = $('#enquiryForm');
+    [['#enquiryForm', '#formNote', 'Thank you — your enquiry has been sent. We will reply shortly.'], ['#feedbackForm', '#feedbackNote', 'Thank you — your feedback has reached us. We will check with you before showing anything on this page.']].forEach(([fs, ns, okMsg]) => {
+    const form = $(fs);
     if (form) form.addEventListener('submit', e => {
         e.preventDefault();
-        const note = $('#formNote');
+        const note = $(ns);
         if (!form.checkValidity()) { form.reportValidity(); return; }
         const btn = form.querySelector('button[type=submit]'); const label = btn.textContent;
         btn.disabled = true; btn.textContent = 'Sending…';
         fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-            .then(r => { if (!r.ok) throw 0; note.textContent = 'Thank you — your enquiry has been sent. We will reply shortly.'; note.className = 'form-note ok'; form.reset(); })
+            .then(r => { if (!r.ok) throw 0; note.textContent = okMsg; note.className = 'form-note ok'; form.reset(); })
             .catch(() => { note.textContent = 'Sorry, it could not be sent. Please email or WhatsApp us instead.'; note.className = 'form-note err'; })
             .finally(() => { btn.disabled = false; btn.textContent = label; });
+    });
     });
 
     /* CONTENT */
@@ -160,12 +162,103 @@
         reveal($$('.leader', box));
     }
 
+
+    /* CLIENT STORIES — only reviews marked as approved by the client are shown */
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmtDate = d => { const t = new Date(d); return isNaN(t) ? '' : MONTHS[t.getMonth()] + ' ' + t.getFullYear(); };
+    const approved = list => (list || []).filter(r => r && r.permission && r.quote && r.name)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+    function reviewCard(r) {
+        const stars = Math.max(0, Math.min(5, parseInt(r.rating, 10) || 0));
+        const who = [r.role, r.firm].filter(Boolean).join(', ');
+        const place = [r.city, r.country].filter(Boolean).join(', ');
+        const tags = [[r.stone, r.finish].filter(Boolean).join(' · '), [r.project, r.year].filter(Boolean).join(' · ')].filter(Boolean);
+        const src = [r.source, fmtDate(r.date)].filter(Boolean).join(' · ');
+        return `
+            <article class="review-card reveal" data-market="${esc(r.market || 'Other')}">
+                ${r.photo ? `<div class="review-photo"><img src="${esc(r.photo)}" alt="${esc(r.project || 'Project')}${r.stone ? ' in ' + esc(r.stone) : ''}" loading="lazy" /></div>` : ''}
+                <div class="review-body">
+                    ${stars ? `<div class="review-stars" aria-label="${stars} out of 5">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>` : ''}
+                    <blockquote class="review-quote">${esc(r.quote)}</blockquote>
+                    ${tags.length ? `<div class="review-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+                    <div class="review-who">
+                        <span class="review-avatar">${r.headshot ? `<img src="${esc(r.headshot)}" alt="" loading="lazy" />` : esc(initials(String(r.name).replace(/[^\p{L}\s]/gu, '')))}</span>
+                        <div><strong>${esc(r.name)}</strong>${who ? `<span>${esc(who)}</span>` : ''}${place ? `<span>${esc(place)}</span>` : ''}</div>
+                    </div>
+                    ${src ? `<p class="review-source">${esc(src)}</p>` : ''}
+                </div>
+            </article>`;
+    }
+
+    function renderReviews(list, company) {
+        const grid = $('#reviewGrid'); if (!grid) return;
+        const reviews = approved(list);
+        const g = $('#googleReviewsBtn');
+        if (g && company.googleReviews) { g.href = company.googleReviews; g.hidden = false; }
+        if (!reviews.length) { $('#reviewsEmpty').hidden = false; $('#reviewFilters').hidden = true; return; }
+        const rated = reviews.filter(r => parseInt(r.rating, 10) > 0);
+        const countries = new Set(reviews.map(r => r.country).filter(Boolean));
+        const avg = rated.length ? (rated.reduce((n, r) => n + parseInt(r.rating, 10), 0) / rated.length).toFixed(1) : '';
+        $('#reviewsSummary').innerHTML = `<strong>${reviews.length} client ${reviews.length === 1 ? 'story' : 'stories'}</strong><span>${countries.size ? `From ${countries.size} ${countries.size === 1 ? 'country' : 'countries'}` : ''}${avg ? ` · average ${avg} out of 5 from ${rated.length} rated` : ''}</span>`;
+        grid.innerHTML = reviews.map(reviewCard).join('');
+        const markets = ['India', 'UK & Europe', 'USA', 'Australia', 'Middle East', 'Other'].filter(m => reviews.some(r => (r.market || 'Other') === m));
+        const bar = $('#reviewFilters');
+        if (markets.length > 1) {
+            bar.innerHTML = ['All', ...markets].map((m, i) => `<button class="filter${i ? '' : ' active'}" data-market="${esc(m)}">${esc(m)}</button>`).join('');
+            $$('.filter', bar).forEach(b => b.addEventListener('click', () => {
+                $$('.filter', bar).forEach(x => x.classList.toggle('active', x === b));
+                $$('.review-card', grid).forEach(c => { c.hidden = !(b.dataset.market === 'All' || c.dataset.market === b.dataset.market); });
+            }));
+        } else bar.hidden = true;
+        reveal($$('.review-card', grid));
+    }
+
+    function renderHomeReviews(list) {
+        const grid = $('#homeReviewGrid'); if (!grid) return;
+        const reviews = approved(list);
+        const picks = reviews.filter(r => r.featured).concat(reviews.filter(r => !r.featured)).slice(0, 3);
+        if (!picks.length) return;
+        grid.innerHTML = picks.map(r => reviewCard(Object.assign({}, r, { photo: '' }))).join('');
+        $('#client-stories').hidden = false;
+        reveal($$('.review-card', grid));
+    }
+
+    function renderStories(list) {
+        const box = $('#storyList'); if (!box) return;
+        const stories = (list || []).filter(s => s && s.title && s.permission);
+        if (!stories.length) { $('#stories').hidden = true; return; }
+        box.innerHTML = stories.map(s => {
+            const photos = (s.photos || []).map(p => (p && p.image) || p).filter(Boolean);
+            const meta = [s.city, s.country, s.year].filter(Boolean).join(' · ');
+            const facts = [['Stones', s.stones], ['Finish', s.finish], ['Quantity', s.quantity], ['Client', s.client]].filter(f => f[1]);
+            return `
+            <article class="story reveal">
+                <div class="story-media">${photos[0] ? `<img src="${esc(photos[0])}" alt="${esc(s.title)}" loading="lazy" />` : ''}
+                    ${photos.length > 1 ? `<div class="story-thumbs">${photos.slice(1, 4).map(p => `<img src="${esc(p)}" alt="" loading="lazy" />`).join('')}</div>` : ''}</div>
+                <div class="story-text">
+                    ${meta ? `<p class="story-meta">${esc(meta)}</p>` : ''}
+                    <h3>${esc(s.title)}</h3>
+                    ${facts.length ? `<dl class="story-facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>` : ''}
+                    ${s.brief ? `<p><b>The brief.</b> ${esc(s.brief)}</p>` : ''}
+                    ${s.work ? `<p><b>What we did.</b> ${esc(s.work)}</p>` : ''}
+                    ${s.result ? `<p><b>The result.</b> ${esc(s.result)}</p>` : ''}
+                    ${s.quote ? `<blockquote class="story-quote">${esc(s.quote)}${s.quoteBy ? `<cite>${esc(s.quoteBy)}</cite>` : ''}</blockquote>` : ''}
+                    <div class="story-links"><a href="index.html#collection" class="link-arrow">See this stone</a><a href="index.html#enquiry" class="link-soft">Ask for a quote</a></div>
+                </div>
+            </article>`;
+        }).join('');
+        reveal($$('.story', box));
+    }
+
     fetch('content/site.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : Promise.reject(r.status))
         .then(d => {
             bindCompany(d.company || {});
             if (page === 'home') { renderStones(d.stones || []); renderProjects(d.projects || []); }
             if (page === 'team') { renderLeaders(d.leadership || []); renderTeam(d.team || []); }
+            if (page === 'home') renderHomeReviews(d.reviews);
+            if (page === 'reviews') { renderReviews(d.reviews, d.company || {}); renderStories(d.stories); }
         })
         .catch(() => { const g = $('#stoneGrid'); if (g) g.innerHTML = '<p class="lead">The collection could not load. Please refresh the page.</p>'; });
 })();
